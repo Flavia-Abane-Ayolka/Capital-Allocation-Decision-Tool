@@ -3,6 +3,7 @@ message: "If you use this tool, please cite it as below."
 type: software
 title: "Capital Allocation Decision Tool"
 version: "1.1.1"
+doi: "10.5281/zenodo.25540427"
 date-released: "2026-12-22"
 authors:
   - family-names: "Ayolka"

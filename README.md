@@ -1,5 +1,7 @@
 # Capital Allocation Decision Tool
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25540427.svg)](https://doi.org/10.5281/zenodo.25540427)
+
 A free, plain-language tool that helps small businesses compare investments before they commit cash. Enter what each option costs and what you expect it to bring in. The tool estimates the value created, the return, and the payback period, then lines your options up side by side. No finance background is needed.
 
 **Use it online:** https://flavia-abane-ayolka.github.io/Capital-Allocation-Decision-Tool/
@@ -63,7 +65,9 @@ Tell us what worked and what did not through the [feedback form](https://docs.go
 
 ## Cite
 
-Ayolka, F. A. (2026). *Capital Allocation Decision Tool* (Version 1.1.1) [Computer software]. https://github.com/Flavia-Abane-Ayolka/Capital-Allocation-Decision-Tool
+Ayolka, F. A. (2026). *Capital Allocation Decision Tool* (Version 1.1.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25540427
+
+To cite the tool in general, whatever the version, use https://doi.org/10.5281/zenodo.25540426.
 
 ## License
 

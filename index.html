@@ -181,7 +181,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:30px 0 40px;
       <h1>Capital Allocation Decision Tool</h1>
     </div>
     <p class="tag">A plain-language tool for deciding where to put your money. Enter what a project costs and what you think it'll bring in — it projects five years of cashflow and tells you whether it's worth it, the return on your money, how fast it pays back, and which option to do first. No finance background needed.</p>
-    <p class="byline">An independent tool created by <strong>Flavia Abane Ayolka, MBA, CA</strong> · Version 1.1 · October 2026</p>
+    <p class="byline">An independent tool created by <strong>Flavia Abane Ayolka, MBA, CA</strong> · Version 1.1.1 · December 2026</p>
     <p class="freeline">Free to use for business decision support.</p>
     <nav class="topnav" aria-label="Jump to section">
       <a href="#how">How it works</a>
@@ -297,18 +297,19 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:30px 0 40px;
   <section class="compare" id="legal">
     <div class="legal">
       <h3>Version history</h3>
+      <strong style="color:var(--ink)">Version 1.1.1 — December 2026.</strong> Options with a negative value are no longer ranked or labelled ready to fund. Added a license, README and citation file.<br>
       <strong style="color:var(--ink)">Version 1.1 — October 2026.</strong> Added quick-start navigation, a free-to-use note, and a practitioner feedback form for easier response collection.<br><br>
       <strong style="color:var(--ink)">Version 1.0 — October 2026.</strong> Initial public release: investment-readiness assessment, five-dimension capital-allocation framework, NPV and payback analysis, return on capital, project prioritization, and a practitioner feedback process. Future versions may incorporate improvements based on documented practitioner feedback and real-world use.
       <h3>Attribution</h3>
       Capital Allocation Decision Tool, developed by Flavia Abane Ayolka, MBA, CA. © 2026 Flavia Abane Ayolka. When referencing or sharing the framework, please identify the tool and its developer.
-      <div class="cite">Suggested citation: Ayolka, F. A. (2026). <em>Capital Allocation Decision Tool</em>, Version 1.1.</div>
+      <div class="cite">Suggested citation: Ayolka, F. A. (2026). <em>Capital Allocation Decision Tool</em>, Version 1.1.1.</div>
       <h3>Important notice</h3>
       This tool is provided for educational and business decision-support purposes. It does not constitute investment, accounting, tax, legal, securities, or other professional advice. Users remain responsible for evaluating their own circumstances, assumptions, risks, and business decisions. Financial projections are inherently uncertain, and actual results may differ from estimates generated using the tool.
     </div>
   </section>
 
   <footer>
-    Capital Allocation Decision Tool · created by Flavia Abane Ayolka, MBA, CA · Version 1.1 (October 2026).<br>Your entries stay in your browser.
+    Capital Allocation Decision Tool · created by Flavia Abane Ayolka, MBA, CA · Version 1.1.1 (December 2026).<br>Your entries stay in your browser.
   </footer>
 </div>
 
@@ -569,13 +570,15 @@ function renderCompare(){
   if(scored.length===0){
     var e=document.createElement('p'); e.className='emptycompare'; e.textContent="Add a couple of options above and they'll line up here, ranked."; body.appendChild(e); return;
   }
-  var ready=scored.filter(function(s){return s.rd==='ready';}).sort(function(a,b){return b.npv-a.npv;});
+  var lowval=scored.filter(function(s){return s.rd==='ready'&&s.npv<0;});
+  var ready=scored.filter(function(s){return s.rd==='ready'&&s.npv>=0;}).sort(function(a,b){return b.npv-a.npv;});
   var notready=scored.filter(function(s){return s.rd!=='ready';});
   var tw=document.createElement('div'); tw.className='tablewrap';
   var t=document.createElement('table'); t.className='cmp';
   t.innerHTML='<thead><tr><th>#</th><th>Option</th><th class="num">Upfront</th><th class="num">Value created</th><th class="num">ROC</th><th class="num">Pays back</th><th>Status</th></tr></thead>';
   var tb=document.createElement('tbody');
   ready.forEach(function(s,i){ tb.appendChild(rowFor(String(i+1),s,pill(i===0?'Consider first':'Ready','var(--accent-soft)','var(--accent-ink)'))); });
+  lowval.forEach(function(s){ tb.appendChild(rowFor('–',s,pill('Below required return','var(--bad-soft)','var(--bad)'))); });
   notready.forEach(function(s){
     var label=s.rd==='pause'?'Get ready first':'Finish checks';
     var bg=s.rd==='pause'?'var(--warn-soft)':'var(--surface-2)';
@@ -585,6 +588,7 @@ function renderCompare(){
   t.appendChild(tb); tw.appendChild(t); body.appendChild(tw);
   var take=document.createElement('div'); take.className='takeaway';
   if(ready.length>0){ take.textContent='Based on the numbers, "'+ready[0].name+'" creates the most value of your ready options. Remember: a cheaper quick win or an unavoidable repair can still reasonably go first.'; }
+  else if(lowval.length>0){ take.textContent='No option that passes the readiness checks meets your required return at these numbers. Revisit the estimates before you commit.'; }
   else { take.textContent='None of your options are fully ready yet. Clear the readiness gaps above, then compare.'; }
   body.appendChild(take);
 }
@@ -611,7 +615,8 @@ function renderExec(){
   if(scored.length===0){ wrap.hidden=true; return; }
   wrap.hidden=false; body.innerHTML="";
   var box=document.createElement('div'); box.className='exec';
-  var ready=scored.filter(function(s){return s.rd==='ready';}).sort(function(a,b){return b.npv-a.npv;});
+  var lowval=scored.filter(function(s){return s.rd==='ready'&&s.npv<0;});
+  var ready=scored.filter(function(s){return s.rd==='ready'&&s.npv>=0;}).sort(function(a,b){return b.npv-a.npv;});
   var pause=scored.filter(function(s){return s.rd==='pause';});
   var incomplete=scored.filter(function(s){return s.rd==='incomplete';});
   var total=scored.reduce(function(a,s){return a+s.cost;},0);
@@ -627,7 +632,7 @@ function renderExec(){
     p2.innerHTML='The strongest by value is <strong>'+esc(best.name)+'</strong> — it creates '+fmt.format(Math.round(best.npv))+' in value and returns about '+(Math.round(best.roc*1000)/10)+'% on your money'+(best.pb?(', paying back in ~'+(Math.round(best.pb*10)/10)+' years'):'')+'.'+hc;
     box.appendChild(p2);
   } else {
-    var p2b=document.createElement('p'); p2b.textContent='None of your options are fully ready to fund yet — clear the readiness gaps below first.'; box.appendChild(p2b);
+    var p2b=document.createElement('p'); p2b.textContent=lowval.length>0?'No option that passes the readiness checks meets your required return at these numbers.':'None of your options are fully ready to fund yet — clear the readiness gaps below first.'; box.appendChild(p2b);
   }
 
   var ul=document.createElement('ul');
@@ -635,6 +640,11 @@ function renderExec(){
     var li=document.createElement('li');
     li.innerHTML='<strong>Ready to fund now:</strong> '+ready.map(function(s){return esc(s.name);}).join(', ')+'.';
     ul.appendChild(li);
+  }
+  if(lowval.length>0){
+    var li5=document.createElement('li');
+    li5.innerHTML='<strong>Below your required return:</strong> '+lowval.map(function(s){return esc(s.name);}).join(', ')+' — the value created is negative at these numbers.';
+    ul.appendChild(li5);
   }
   if(pause.length>0){
     var li2=document.createElement('li');
@@ -688,7 +698,7 @@ document.getElementById('fbChange').oninput=function(e){ fb.change=e.target.valu
 
 function buildSummary(){
   var lines=[];
-  lines.push("CAPITAL COMPASS — MY DECISION SUMMARY");
+  lines.push("CAPITAL ALLOCATION DECISION TOOL — MY DECISION SUMMARY");
   lines.push("Required return used: "+Math.round(rate*100)+"%");
   if(hurdle!=null) lines.push("Target return (hurdle): "+hurdle+"%");
   lines.push("");
@@ -701,7 +711,7 @@ function buildSummary(){
     lines.push("   5-yr net cash: now "+fmt.format(-Math.round(cost))+"; "+cfs.map(function(c){return fmt.format(Math.round(c));}).join("; "));
     lines.push("   Readiness: "+(rd==='ready'?'Ready':rd==='pause'?'Not ready (a No answer)':'Checks unfinished'));
   });
-  var ready=scored.map(function(p){var c=upfront(p);return {n:p.name,v:npv(c,cashflows(p)),rd:readiness(p)};}).filter(function(s){return s.rd==='ready';}).sort(function(a,b){return b.v-a.v;});
+  var ready=scored.map(function(p){var c=upfront(p);return {n:p.name,v:npv(c,cashflows(p)),rd:readiness(p)};}).filter(function(s){return s.rd==='ready'&&s.v>=0;}).sort(function(a,b){return b.v-a.v;});
   if(ready.length){ lines.push(""); lines.push("Suggested first by value: "+(ready[0].n||'(unnamed)')); }
   lines.push(""); lines.push("FEEDBACK");
   FBQ.forEach(function(q,qi){ lines.push("- "+q+": "+(fb.scores[qi]?fb.scores[qi]+"/5":"(not rated)")); });

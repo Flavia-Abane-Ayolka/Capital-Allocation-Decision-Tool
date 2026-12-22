@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it as below."
+type: software
+title: "Capital Allocation Decision Tool"
+version: "1.1.1"
+date-released: "2026-12-22"
+authors:
+  - family-names: "Ayolka"
+    given-names: "Flavia Abane"
+    orcid: "https://orcid.org/0009-0002-0001-7550"
+    affiliation: "Independent Researcher, Westbrook, Maine, USA"
+abstract: >-
+  A free, plain-language tool that helps small businesses compare investment
+  options before committing cash. A browser page and an Excel workbook estimate
+  net present value, return on capital and payback over five years, apply a
+  readiness check, and compare options side by side. The workbook adds a weighted
+  scorecard, worked examples and a post-investment check-in.
+license: MIT
+repository-code: "https://github.com/Flavia-Abane-Ayolka/Capital-Allocation-Decision-Tool"
+url: "https://flavia-abane-ayolka.github.io/Capital-Allocation-Decision-Tool/"
+keywords: ["capital allocation", "capital budgeting", "net present value", "small business", "post-investment review", "decision support"]
